@@ -29,3 +29,9 @@ TC05 was confirmed by the user as “Signed in and ready”. Provider, model, ac
 
 Repeated desktop capture attempts failed during Windows runtime registration with 0x80070005 (Access is denied). This prevented interactive execution and screenshot capture. It is a testing environment blocker. No Code0 failure follows from this observation.
 
+
+## Desktop retest on 20 December 2026
+
+Desktop access recovered. In the p-limit window, opening Extensions and searching for @id:frigga.code0 showed CodeZero AI IDE 2.3.5. VS Code displayed Restricted Mode and reported that it disabled the extension because the workspace was untrusted. Rechecking the same window showed the same message. This supersedes the initial capture blocker for this workspace. TC04 and the remaining interactive checks still need an enabled extension. TC05 records the earlier user report only.
+
+[View the VS Code restriction and installed version](evidence/restricted.jpg)
