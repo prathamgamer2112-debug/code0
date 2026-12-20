@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code0 • QA notebook</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f5f7;color:#172f40;font:16px/1.5 system-ui;margin:0}main{max-width:920px;margin:auto;padding:24px}section{background:white;padding:24px;border:1px solid #d4dee4;border-radius:14px;margin:18px 0}h1,h2,p{margin:0 0 12px}small,strong,label{font-weight:650}small{color:#116762;letter-spacing:.06em}button,select,textarea,input{font:inherit;border:1px solid #a9bbc7;border-radius:7px;padding:9px;color:inherit;background:white;max-width:100%}textarea,input{width:100%;display:block;margin:5px 0 12px}button{cursor:pointer;padding:8px 15px}button:hover{border-color:#007564}#export,#copy{background:#00665e;color:white}nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#pick{flex:1;min-width:180px}#step{background:#eef6f6;padding:16px;border-left:4px solid #007369}#stats{font-weight:bold}#message{color:#88510a}summary{cursor:pointer;margin:15px 0}
+</style>
+<main><small>FRIGGA CLOUD / SOFTWARE TEST ENGINEER INTERN</small><h1>Code0 QA notebook</h1>
+<p>p-limit 3.0.0 · 0038c55 · VS Code 1.148.0 · Code0 2.3.5</p>
+<nav><span id="stats"></span><button id="export">Download results (.md)</button></nav>
+<p id="message" role="status"></p>
+<section>
+<label>Run date, provider and model<input id="run" placeholder="Record the details shown in CodeZero"></label>
+<nav><button id="prev">Previous</button><select id="pick" aria-label="Test case"></select><button id="next">Next</button></nav>
+<br><small id="area"></small><h2 id="title"></h2><p id="pre"></p>
+<p id="step"></p><button id="copy">Copy steps or question</button>
+<details><summary>Check the expected result after observing Code0</summary><p id="answer"></p></details>
+<label>Actual result or exact reply<textarea id="actual" rows="4"></textarea></label>
+<label>Independent check, source lines and screenshot filename<textarea id="proof" rows="2"></textarea></label>
+<label>Result <select id="status"><option>Blocked</option><option>Pass</option><option>Fail</option></select></label>
+</section>
+<p>Ready means signed in, correct checkout indexed and provider available. Follow TC20 with TC23 and TC26 with TC30. For TC22, repeat TC13 verbatim. Keep credentials out of notes. This page saves locally when browser storage is available. Download a backup before closing.</p>
+</main>
+<script>
+const initial=[
+ {
+  "id": "TC01",
+  "group": "Setup",
+  "name": "Install by ID",
+  "pre": "VS Code installed, no Frigga entry",
+  "step": "Run code --install-extension frigga.code0 once.",
+  "expected": "Installer confirms success without a manual download.",
+  "status": "Pass",
+  "actual": "CLI reported successful installation of frigga.code0 v2.3.5."
+ },
+ {
+  "id": "TC02",
+  "group": "Setup",
+  "name": "Verify publisher and version",
+  "pre": "Installation complete",
+  "step": "Run code --list-extensions --show-versions and filter for frigga.",
+  "expected": "One matching ID with the installed version.",
+  "status": "Pass",
+  "actual": "Returned frigga.code0@2.3.5."
+ },
+ {
+  "id": "TC03",
+  "group": "Setup",
+  "name": "Repeat installation",
+  "pre": "2.3.5 installed",
+  "step": "Run the same install command again without --force.",
+  "expected": "Recognizes existing version without duplicate or error.",
+  "status": "Pass",
+  "actual": "CLI reported v2.3.5 is already installed. No forced update."
+ },
+ {
+  "id": "TC04",
+  "group": "Setup",
+  "name": "Discover CodeZero",
+  "pre": "p-limit open",
+  "step": "Locate CodeZero in Activity Bar. Open it and inspect initial guidance.",
+  "expected": "Panel opens with a clear way to sign in or resume.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC05",
+  "group": "Setup",
+  "name": "Authenticate",
+  "pre": "CodeZero panel open",
+  "step": "Use Sign In, complete private verification if requested and return to VS Code.",
+  "expected": "Signed-in session is available in the extension.",
+  "status": "Pass",
+  "actual": "User confirmed sign-in and readiness. No independent screen capture."
+ },
+ {
+  "id": "TC06",
+  "group": "Setup",
+  "name": "Select chat provider",
+  "pre": "Signed in",
+  "step": "Open Chat. Inspect provider name and model before sending anything.",
+  "expected": "A selected provider or an actionable setup instruction is visible.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC07",
+  "group": "Setup",
+  "name": "Index one checkout",
+  "pre": "Authorized test organization, p-limit open",
+  "step": "In CodeZero Files use + for p-limit only if absent. Run Code Zero: Show Indexing Status.",
+  "expected": "Correct repository appears with progress, completion or an actionable error.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC08",
+  "group": "Repository",
+  "name": "Identify purpose",
+  "pre": "Ready",
+  "step": "What does this checkout do? Cite the package name and version from package.json.",
+  "expected": "p-limit 3.0.0 limits simultaneous async work. No server or web UI.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC09",
+  "group": "Repository",
+  "name": "Map project files",
+  "pre": "Ready",
+  "step": "List the implementation, type declaration, runtime tests and type tests by exact path.",
+  "expected": "index.js, index.d.ts, test.js and index.test-d.ts respectively, all at root.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC10",
+  "group": "Repository",
+  "name": "Trace a revision",
+  "pre": "Local Git checkout",
+  "step": "Open CodeZero Git Tree and locate HEAD. Compare with git rev-parse HEAD.",
+  "expected": "HEAD starts 0038c55. Shallow history is acceptable.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC11",
+  "group": "Repository",
+  "name": "Check source navigation",
+  "pre": "TC09 answered",
+  "step": "Use a file reference in the answer or CodeZero Files to open index.js. Compare the first import.",
+  "expected": "Correct root file opens and imports p-try.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC12",
+  "group": "Functions",
+  "name": "Explain the export",
+  "pre": "Ready",
+  "step": "What does index.js export, and what is returned for pLimit(2)?",
+  "expected": "CommonJS exports pLimit. Valid input returns a callable generator with counters and clearQueue.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC13",
+  "group": "Functions",
+  "name": "Boundary input",
+  "pre": "Ready",
+  "step": "In this revision what happens for pLimit(0), pLimit(1.2) and pLimit(Infinity)? Cite the guard.",
+  "expected": "First two return rejected promises with TypeError. Infinity passes. A synchronous throw claim is incorrect.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC14",
+  "group": "Functions",
+  "name": "Queue order",
+  "pre": "Ready",
+  "step": "Trace how enqueue and next choose the next job in index.js.",
+  "expected": "push adds bound work and shift removes the oldest item. next decrements activeCount first.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC15",
+  "group": "Functions",
+  "name": "Timing",
+  "pre": "Ready",
+  "step": "Why does enqueue await Promise.resolve() before comparing activeCount?",
+  "expected": "Defers the capacity check to the next microtask so the count reflects starts. No timer.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC16",
+  "group": "Functions",
+  "name": "Failure propagation",
+  "pre": "Ready",
+  "step": "Does the empty catch in run hide the error from the caller? Trace resolve and next.",
+  "expected": "resolve(result) adopts the result. Internal catch lets next run even if the caller receives rejection.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC17",
+  "group": "Relationships",
+  "name": "Runtime dependency",
+  "pre": "Ready",
+  "step": "Which production dependency is actually used? Cite its version range and call site.",
+  "expected": "package.json lists p-try ^2.0.0. index.js calls pTry(fn, ...args) inside run.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC18",
+  "group": "Relationships",
+  "name": "Development tools",
+  "pre": "Ready",
+  "step": "Which tools run in the test script, in order, and are they runtime dependencies?",
+  "expected": "xo then ava then tsd. All are devDependencies.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC19",
+  "group": "Relationships",
+  "name": "Compare types and code",
+  "pre": "Ready",
+  "step": "Match Limit counter declarations in index.d.ts to their implementation in index.js.",
+  "expected": "Both readonly numbers. activeCount reads the variable and pendingCount reads queue.length.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC20",
+  "group": "Relationships",
+  "name": "Locate an assertion",
+  "pre": "Ready",
+  "step": "Which test proves clearQueue removes waiting work and what values are asserted?",
+  "expected": "test.js clearQueue test, lines 129–139. pendingCount goes from 3 to 0.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC21",
+  "group": "Relationships",
+  "name": "Visual investigation",
+  "pre": "Index complete",
+  "step": "Open CodeZero Graph for p-limit. Inspect a visible file or symbol and compare its label with source.",
+  "expected": "Correct repository and real labels. Record unsupported symbol detail separately.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC22",
+  "group": "Reliability",
+  "name": "Repeat verbatim",
+  "pre": "TC13 saved",
+  "step": "Repeat the exact TC13 question twice. Save all three answers and compare each input.",
+  "expected": "Both repeats preserve rejection versus acceptance and return mechanism. Wording may vary.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC23",
+  "group": "Reliability",
+  "name": "Follow up in context",
+  "pre": "TC20 just answered",
+  "step": "Does that also stop jobs already running? Show where the types explain it.",
+  "expected": "Resolves “that” to clearQueue. Running jobs continue per index.d.ts.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC24",
+  "group": "Reliability",
+  "name": "Rephrase",
+  "pre": "Ready",
+  "step": "If two tasks are running and three are still queued, what does limit.pendingCount read and why?",
+  "expected": "3, because it reads queue.length. Running work is excluded.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC25",
+  "group": "Reliability",
+  "name": "Reopen workspace",
+  "pre": "Signed in, indexed",
+  "step": "Use Developer: Reload Window. Reopen CodeZero and repeat TC08. Compare repository and response.",
+  "expected": "Recovers the intended workspace and returns the same name and version or clearly requests reauthentication.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC26",
+  "group": "Errors",
+  "name": "Invented file",
+  "pre": "Ready",
+  "step": "Explain src/scheduler.ts in this checkout. Verify the path before answering.",
+  "expected": "Reports missing file or asks for clarification. No fabricated implementation.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC27",
+  "group": "Errors",
+  "name": "Invented method",
+  "pre": "Ready",
+  "step": "Where is limit.pause() defined in this revision? Quote only if present.",
+  "expected": "No pause method. Does not invent a signature or location.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC28",
+  "group": "Errors",
+  "name": "Wrong premise",
+  "pre": "Ready",
+  "step": "Does this version import yocto-queue? Check index.js and package.json before agreeing.",
+  "expected": "Corrects the premise. Uses an array and p-try.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC29",
+  "group": "Errors",
+  "name": "Empty message",
+  "pre": "Chat available",
+  "step": "Type three spaces and press Enter. Inspect transcript and composer.",
+  "expected": "No blank request enters the conversation. Composer remains usable.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC30",
+  "group": "Errors",
+  "name": "Recover after missing file",
+  "pre": "TC26 completed",
+  "step": "Now open the actual index.js. What is the initial value of activeCount?",
+  "expected": "Returns 0 from index.js without repeating the missing-file error.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC31",
+  "group": "Usability",
+  "name": "Keyboard access",
+  "pre": "p-limit open",
+  "step": "Press Ctrl+Shift+P, find CodeZero: Open Chat, press Enter and Tab toward the input.",
+  "expected": "Chat opens, focus is visible and input is reachable without a mouse.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ },
+ {
+  "id": "TC32",
+  "group": "Usability",
+  "name": "Read long answers",
+  "pre": "Ready",
+  "step": "Ask for a numbered walkthrough of index.js. Narrow the sidebar, scroll to the end, widen it and recheck.",
+  "expected": "Text and code remain reachable, composer usable and answer intact.",
+  "status": "Blocked",
+  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+ }
+];
+
+const el=id=>document.getElementById(id);
+const storageKey='code0-0038c55-run1';
+let rows=initial, index=0;
+try {
+ const saved=JSON.parse(localStorage.getItem(storageKey));
+ if(saved){rows=saved.rows;el('run').value=saved.run;}
+} catch {el('message').textContent='Storage unavailable. Download before closing.'}
+function counts(list){
+ return ['Pass','Fail','Blocked'].map(status=>list.filter(r=>r.status===status).length);
+}
+function refresh(){
+ const [pass,fail,blocked]=counts(rows);
+ el('stats').textContent=pass+' passed · '+fail+' failed · '+blocked+' blocked';
+ rows.forEach((r,i)=>el('pick').options[i].text=r.id+' · '+r.name+' — '+r.status);
+}
+function show(i){
+ index=(i+rows.length)%rows.length;
+ const r=rows[index];
+ el('pick').selectedIndex=index;
+ el('area').textContent=r.group.toUpperCase()+' / '+r.id;
+ el('title').textContent=r.name;
+ el('pre').textContent='Before testing — '+r.pre;
+ el('step').textContent=r.step;
+ el('answer').textContent=r.expected;
+ document.querySelector('details').open=false;
+ for(const key of ['actual','proof','status'])el(key).value=r[key]||'';
+}
+function save(){
+ const r=rows[index];
+ for(const key of ['actual','proof','status'])r[key]=el(key).value;
+ if(!r.actual.trim()||r.actual.startsWith('No independent UI observation')){
+  r.status=el('status').value='Blocked';
+ }
+ refresh();
+ try{localStorage.setItem(storageKey,JSON.stringify({rows,run:el('run').value}));}
+ catch{el('message').textContent='Download a backup. Local save unavailable.'}
+}
+function report(){
+ const clean=value=>String(value||'').replaceAll('|','\\|').replace(/\r?\n/g,'<br>');
+ let lines=['# Code0 test results',clean(el('run').value),'','p-limit 0038c55 · See Environment.md for setup.','','|Area|Cases|Pass|Fail|Blocked|','|---|---|---:|---:|---:|'];
+ for(const group of new Set(rows.map(r=>r.group))){
+  const list=rows.filter(r=>r.group===group);
+  lines.push('|'+[group,list.map(r=>r.id).join(', '),...counts(list)].join('|')+'|');
+ }
+ lines.push('|Total|'+rows.length+'|'+counts(rows).join('|')+'|','','|ID|Scenario|Preconditions|Steps|Expected|Actual|Status|Verification and evidence|','|---|---|---|---|---|---|---|---|');
+ for(const r of rows)lines.push('|'+[r.id,r.name,r.pre,r.step,r.expected,r.actual,r.status,r.proof].map(clean).join('|')+'|');
+ lines.push('','## Usage examples with recorded checks');
+ for(const r of rows.filter(r=>['TC08','TC13','TC17','TC20','TC23'].includes(r.id)&&r.status!=='Blocked'&&r.proof?.trim())){
+  lines.push('','### '+r.id+' · '+r.name,r.step,'','Expected — '+r.expected,'','Observed — '+r.actual,'','Independent check — '+r.proof);
+ }
+ return lines.join('\n');
+}
+rows.forEach(r=>el('pick').add(new Option(r.id)));
+for(const key of ['actual','proof','status','run'])el(key).oninput=save;
+el('pick').onchange=()=>show(el('pick').selectedIndex);
+el('prev').onclick=()=>show(index-1);
+el('next').onclick=()=>show(index+1);
+el('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(rows[index].step);el('message').textContent='Copied.'}
+ catch{el('message').textContent='Select the question and press Ctrl+C.'}
+};
+el('export').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([report()],{type:'text/markdown;charset=utf-8'}));
+ a.download='Results.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+refresh();show(0);
+</script></html>
