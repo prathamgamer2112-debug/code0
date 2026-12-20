@@ -55,12 +55,13 @@ const initial=[
  {
   "id": "TC04",
   "group": "Setup",
-  "name": "Discover CodeZero",
-  "pre": "p-limit open",
+  "name": "Find CodeZero before opening a folder",
+  "pre": "New VS Code window with no folder open",
   "step": "Locate CodeZero in Activity Bar. Open it and inspect initial guidance.",
   "expected": "Panel opens with a clear way to sign in or resume.",
-  "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "status": "Pass",
+  "actual": "The Files panel initially reported no registered provider. Once activation finished, CodeZero offered Frigga sign-in.",
+  "proof": "evidence/frigga-sign-in.jpg"
  },
  {
   "id": "TC05",
@@ -69,8 +70,9 @@ const initial=[
   "pre": "CodeZero panel open",
   "step": "Use Sign In, complete private verification if requested and return to VS Code.",
   "expected": "Signed-in session is available in the extension.",
-  "status": "Pass",
-  "actual": "User confirmed sign-in and readiness. No independent screen capture."
+  "status": "Blocked",
+  "actual": "Earlier sign-in was user-reported. The live window now requires Frigga authentication. Session not verified.",
+  "proof": "evidence/frigga-sign-in.jpg"
  },
  {
   "id": "TC06",
@@ -80,7 +82,7 @@ const initial=[
   "step": "Open Chat. Inspect provider name and model before sending anything.",
   "expected": "A selected provider or an actionable setup instruction is visible.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC07",
@@ -90,7 +92,7 @@ const initial=[
   "step": "In CodeZero Files use + for p-limit only if absent. Run Code Zero: Show Indexing Status.",
   "expected": "Correct repository appears with progress, completion or an actionable error.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC08",
@@ -100,7 +102,7 @@ const initial=[
   "step": "What does this checkout do? Cite the package name and version from package.json.",
   "expected": "p-limit 3.0.0 limits simultaneous async work. No server or web UI.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC09",
@@ -110,7 +112,7 @@ const initial=[
   "step": "List the implementation, type declaration, runtime tests and type tests by exact path.",
   "expected": "index.js, index.d.ts, test.js and index.test-d.ts respectively, all at root.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC10",
@@ -120,7 +122,7 @@ const initial=[
   "step": "Open CodeZero Git Tree and locate HEAD. Compare with git rev-parse HEAD.",
   "expected": "HEAD starts 0038c55. Shallow history is acceptable.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC11",
@@ -130,7 +132,7 @@ const initial=[
   "step": "Use a file reference in the answer or CodeZero Files to open index.js. Compare the first import.",
   "expected": "Correct root file opens and imports p-try.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC12",
@@ -140,7 +142,7 @@ const initial=[
   "step": "What does index.js export, and what is returned for pLimit(2)?",
   "expected": "CommonJS exports pLimit. Valid input returns a callable generator with counters and clearQueue.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC13",
@@ -150,7 +152,7 @@ const initial=[
   "step": "In this revision what happens for pLimit(0), pLimit(1.2) and pLimit(Infinity)? Cite the guard.",
   "expected": "First two return rejected promises with TypeError. Infinity passes. A synchronous throw claim is incorrect.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC14",
@@ -160,7 +162,7 @@ const initial=[
   "step": "Trace how enqueue and next choose the next job in index.js.",
   "expected": "push adds bound work and shift removes the oldest item. next decrements activeCount first.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC15",
@@ -170,7 +172,7 @@ const initial=[
   "step": "Why does enqueue await Promise.resolve() before comparing activeCount?",
   "expected": "Defers the capacity check to the next microtask so the count reflects starts. No timer.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC16",
@@ -180,7 +182,7 @@ const initial=[
   "step": "Does the empty catch in run hide the error from the caller? Trace resolve and next.",
   "expected": "resolve(result) adopts the result. Internal catch lets next run even if the caller receives rejection.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC17",
@@ -190,7 +192,7 @@ const initial=[
   "step": "Which production dependency is actually used? Cite its version range and call site.",
   "expected": "package.json lists p-try ^2.0.0. index.js calls pTry(fn, ...args) inside run.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC18",
@@ -200,7 +202,7 @@ const initial=[
   "step": "Which tools run in the test script, in order, and are they runtime dependencies?",
   "expected": "xo then ava then tsd. All are devDependencies.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC19",
@@ -210,7 +212,7 @@ const initial=[
   "step": "Match Limit counter declarations in index.d.ts to their implementation in index.js.",
   "expected": "Both readonly numbers. activeCount reads the variable and pendingCount reads queue.length.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC20",
@@ -220,7 +222,7 @@ const initial=[
   "step": "Which test proves clearQueue removes waiting work and what values are asserted?",
   "expected": "test.js clearQueue test, lines 129–139. pendingCount goes from 3 to 0.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC21",
@@ -230,7 +232,7 @@ const initial=[
   "step": "Open CodeZero Graph for p-limit. Inspect a visible file or symbol and compare its label with source.",
   "expected": "Correct repository and real labels. Record unsupported symbol detail separately.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC22",
@@ -240,7 +242,7 @@ const initial=[
   "step": "Repeat the exact TC13 question twice. Save all three answers and compare each input.",
   "expected": "Both repeats preserve rejection versus acceptance and return mechanism. Wording may vary.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC23",
@@ -250,7 +252,7 @@ const initial=[
   "step": "Does that also stop jobs already running? Show where the types explain it.",
   "expected": "Resolves “that” to clearQueue. Running jobs continue per index.d.ts.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC24",
@@ -260,7 +262,7 @@ const initial=[
   "step": "If two tasks are running and three are still queued, what does limit.pendingCount read and why?",
   "expected": "3, because it reads queue.length. Running work is excluded.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC25",
@@ -270,7 +272,7 @@ const initial=[
   "step": "Use Developer: Reload Window. Reopen CodeZero and repeat TC08. Compare repository and response.",
   "expected": "Recovers the intended workspace and returns the same name and version or clearly requests reauthentication.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC26",
@@ -280,7 +282,7 @@ const initial=[
   "step": "Explain src/scheduler.ts in this checkout. Verify the path before answering.",
   "expected": "Reports missing file or asks for clarification. No fabricated implementation.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC27",
@@ -290,7 +292,7 @@ const initial=[
   "step": "Where is limit.pause() defined in this revision? Quote only if present.",
   "expected": "No pause method. Does not invent a signature or location.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC28",
@@ -300,7 +302,7 @@ const initial=[
   "step": "Does this version import yocto-queue? Check index.js and package.json before agreeing.",
   "expected": "Corrects the premise. Uses an array and p-try.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC29",
@@ -310,7 +312,7 @@ const initial=[
   "step": "Type three spaces and press Enter. Inspect transcript and composer.",
   "expected": "No blank request enters the conversation. Composer remains usable.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC30",
@@ -320,7 +322,7 @@ const initial=[
   "step": "Now open the actual index.js. What is the initial value of activeCount?",
   "expected": "Returns 0 from index.js without repeating the missing-file error.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  },
  {
   "id": "TC31",
@@ -330,7 +332,8 @@ const initial=[
   "step": "Press Ctrl+Shift+P, find CodeZero: Open Chat, press Enter and Tab toward the input.",
   "expected": "Chat opens, focus is visible and input is reachable without a mouse.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "Open Chat appeared in the palette and opened Frigga sign-in in a blank window. Keyboard access to the composer still needs authentication.",
+  "proof": "evidence/open-chat.jpg"
  },
  {
   "id": "TC32",
@@ -340,12 +343,12 @@ const initial=[
   "step": "Ask for a numbered walkthrough of index.js. Narrow the sidebar, scroll to the end, widen it and recheck.",
   "expected": "Text and code remain reachable, composer usable and answer intact.",
   "status": "Blocked",
-  "actual": "No independent UI observation. Windows denied desktop control (0x80070005)."
+  "actual": "No independent UI observation of this workflow. Frigga sign-in is required before testing."
  }
 ];
 
 const el=id=>document.getElementById(id);
-const storageKey='code0-0038c55-run1';
+const storageKey='code0-0038c55-run2';
 let rows=initial, index=0;
 try {
  const saved=JSON.parse(localStorage.getItem(storageKey));

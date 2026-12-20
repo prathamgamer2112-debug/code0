@@ -2,7 +2,7 @@
 
 ## Current assessment
 
-Installation, inventory and repeat installation succeeded. Sign-in is user-confirmed. No chat or graph output was independently observed. There are zero confirmed Code0 defects and insufficient results for a reliability judgment. The Windows control failure is tracked in [Evidence.md](Evidence.md). No product fix was available to retest.
+Installation, inventory and repeat installation succeeded. The sidebar recovered after activation in a blank window and showed Frigga sign-in. The current session is unverified. No chat or graph output was independently observed. There are zero confirmed Code0 defects and insufficient results for a reliability judgment. The initial desktop failure and subsequent recovery is tracked in [Evidence.md](Evidence.md). No product fix was available to retest.
 
 ## Five planned usage checks
 
@@ -38,4 +38,3 @@ Copy this section into a separate file such as BUG-001.md for each confirmed iss
 - Priority and rationale — explain how soon a fix is needed based on reach, impact and workaround.
 - Evidence — relative links to sanitized screenshots of the input, outcome and source.
 - Retest date, build, outcome and regression case IDs —
-

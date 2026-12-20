@@ -30,11 +30,10 @@ Severity measures user impact. Priority describes how urgently the team should f
 Retesting repeats the failed steps after a fix. Regression testing checks related workflows for new problems.
 
 **Why are some cases blocked?**  
-Windows denied the automation tool access to the desktop. I could verify installation through the command line, but I could not independently capture interactive results. I kept those cases separate from product failures.
+After desktop access recovered, I saw that VS Code disabled CodeZero in Restricted Mode. After the restriction cleared, both windows showed Frigga sign-in. I kept authentication and the remaining repository checks blocked.
 
 **What is the strongest result so far?**  
 The installer recognized an already installed version without forcing an update. I cannot draw a conclusion about AI accuracy from installation checks alone.
 
 **What does the notebook do?**  
 HTML defines the fields, CSS styles them and JavaScript changes cases, stores notes in the browser and creates a Markdown report. It never calls Code0 or grades replies automatically.
-

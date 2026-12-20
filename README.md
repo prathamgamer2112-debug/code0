@@ -1,6 +1,6 @@
 # Code0 QA assessment
 
-**Partial run • 20 December 2026** — 32 cases designed. Three installation checks passed directly and one sign-in check passed by user confirmation. The other 28 cases are blocked. No defects confirmed. Live responses, screenshots and the final usage reflection remain outstanding.
+**Partial run • 20 December 2026** — 32 cases designed. Three installation checks and the no-folder onboarding check passed. The remaining 28 cases are blocked. [Setup screenshots](Evidence.md) show the workspace restriction and Frigga sign-in requirement. Live AI verification is pending.
 
 ## What this project does
 
@@ -8,7 +8,7 @@ Code0 helps developers explore code inside Visual Studio Code. This assessment a
 
 |File|Purpose|
 |---|---|
-|[Code0-Tests.xlsx](Code0-Tests.xlsx)|Excel test cases and live coverage matrix. Changes in the offline notebook stay separate.|
+|[Code0-Retest.xlsx](Code0-Retest.xlsx)|Excel test cases and live coverage matrix. Changes in the offline notebook stay separate.|
 |[Environment.md](Environment.md)|Versions, reference links and independently checked facts|
 |[Tests.md](Tests.md)|Original 32 test cases and scenario coverage matrix|
 |[Notebook.html](Notebook.html)|Local form for stepping through cases, recording results and exporting Markdown|
@@ -60,6 +60,4 @@ git push -u origin main
 
 ## Known limitations
 
-Desktop automation could not start because Windows denied runtime registration. The notebook logic was checked with simulated controls in Node.js. Visual layout, clipboard behavior, browser persistence and actual download still need a browser check. No live AI answers or graph interactions were captured. Source predictions alone cannot support a bug claim or a completed usage reflection.
-
-
+Desktop access recovered. The workspace restriction cleared. Both windows prompted for Frigga sign-in. The notebook logic was checked with simulated controls in Node.js. Visual layout, clipboard behavior, browser persistence and actual download still need a browser check. No live AI answers or graph interactions were captured. Source predictions alone cannot support a bug claim or a completed usage reflection.
