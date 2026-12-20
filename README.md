@@ -8,6 +8,7 @@ Code0 helps developers explore code inside Visual Studio Code. This assessment a
 
 |File|Purpose|
 |---|---|
+|[Code0-Tests.xlsx](Code0-Tests.xlsx)|Excel test cases and live coverage matrix. Changes in the offline notebook stay separate.|
 |[Environment.md](Environment.md)|Versions, reference links and independently checked facts|
 |[Tests.md](Tests.md)|Original 32 test cases and scenario coverage matrix|
 |[Notebook.html](Notebook.html)|Local form for stepping through cases, recording results and exporting Markdown|
@@ -60,4 +61,5 @@ git push -u origin main
 ## Known limitations
 
 Desktop automation could not start because Windows denied runtime registration. The notebook logic was checked with simulated controls in Node.js. Visual layout, clipboard behavior, browser persistence and actual download still need a browser check. No live AI answers or graph interactions were captured. Source predictions alone cannot support a bug claim or a completed usage reflection.
+
 
